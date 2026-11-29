@@ -7,6 +7,12 @@ module.exports = defineConfig({
     transpileDependencies: true,
     publicPath: process.env.NODE_ENV === 'production' ? `/${repoName}/` : '/',
     outputDir: 'docs',
+    configureWebpack: {
+      performance: {
+        maxAssetSize: 1024 * 1024,
+        maxEntrypointSize: 600 * 1024,
+      },
+    },
     devServer: {
       static: {
         directory: path.resolve(__dirname, 'data'),

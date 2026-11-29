@@ -1,16 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
-import SponsorView from '../views/SponsorView.vue'
 
 const routes = [{
         path: '/',
         name: 'home',
-        component: HomeView
+        component: () => import('../views/HomeView.vue')
     },
     {
         path: '/sponsor',
         name: 'sponsor',
-        component: SponsorView
+        component: () => import('../views/SponsorView.vue')
     },
     {
         path: '/about',

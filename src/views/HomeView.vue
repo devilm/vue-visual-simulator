@@ -75,6 +75,7 @@
                               role="tab"
                               aria-controls="v-pills-top"
                               aria-selected="true"
+                              @click="activeItemTab = 'top'"
                             >
                               <img v-lazy="{ src: item_top_src, delay: 250 }" alt="Item Top Tab" />
                               <label
@@ -94,6 +95,7 @@
                               role="tab"
                               aria-controls="v-pills-mid"
                               aria-selected="false"
+                              @click="activeItemTab = 'mid'"
                             >
                               <img v-lazy="{ src: item_mid_src, delay: 250 }" alt="Item Mid Tab" />
                               <label
@@ -113,6 +115,7 @@
                               role="tab"
                               aria-controls="v-pills-bot"
                               aria-selected="false"
+                              @click="activeItemTab = 'bot'"
                             >
                               <img v-lazy="{ src: item_bot_src, delay: 250 }" alt="Item Bot Tab" />
                               <label
@@ -134,6 +137,7 @@
                               role="tab"
                               aria-controls="v-pills-effect"
                               aria-selected="false"
+                              @click="activeItemTab = 'effect'"
                             >
                               <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
                               <label>{{ $t("effectHeadgear") }}</label>
@@ -148,6 +152,7 @@
                               role="tab"
                               aria-controls="v-pills-garment"
                               aria-selected="false"
+                              @click="activeItemTab = 'garment'"
                             >
                               <img
                               v-lazy="{ src: item_garmet_src, delay: 250 }"
@@ -167,7 +172,10 @@
                               role="tabpanel"
                               aria-labelledby="v-pills-top-tab"
                             >
-                              <ItemListHeadTop :item_filter="searchItemQuery" />
+                              <ItemListHeadTop
+                                v-if="activeItemTab === 'top'"
+                                :item_filter="searchItemQuery"
+                              />
                             </div>
                             <div
                               class="tab-pane tab-pane-items fade"
@@ -175,7 +183,10 @@
                               role="tabpanel"
                               aria-labelledby="v-pills-mid-tab"
                             >
-                              <ItemListHeadMid :item_filter="searchItemQuery" />
+                              <ItemListHeadMid
+                                v-if="activeItemTab === 'mid'"
+                                :item_filter="searchItemQuery"
+                              />
                             </div>
                             <div
                               class="tab-pane tab-pane-items fade"
@@ -184,6 +195,7 @@
                               aria-labelledby="v-pills-bot-tab"
                             >
                               <ItemListHeadBottom
+                                v-if="activeItemTab === 'bot'"
                                 :item_filter="searchItemQuery"
                               />
                             </div>
@@ -194,6 +206,7 @@
                               aria-labelledby="v-pills-effect-tab"
                             >
                               <EffectHeadgearSelector
+                                v-if="activeItemTab === 'effect'"
                                 :item_filter="searchItemQuery"
                               />
                             </div>
@@ -203,7 +216,10 @@
                               role="tabpanel"
                               aria-labelledby="v-pills-garment-tab"
                             >
-                              <ItemListGarmet :item_filter="searchItemQuery" />
+                              <ItemListGarmet
+                                v-if="activeItemTab === 'garment'"
+                                :item_filter="searchItemQuery"
+                              />
                             </div>
                             <div class="helper">
                               {{ $t("arrowHelperBefore") }}
@@ -236,6 +252,7 @@
                         <div class="col-md-12">
                           <div
                             class="character-box d-flex flex-column justify-content-center align-items-center"
+                            :style="characterBoxStyle"
                           >
                             <Character />
                           </div>
@@ -248,8 +265,18 @@
                       </div>
                       <div class="row">
                         <div class="col-md-12">
-                          <div class="d-flex justify-content-center">
+                          <div class="d-flex justify-content-center flex-wrap">
                             <BodyPallete />
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-12">
+                          <div class="d-flex justify-content-center">
+                            <BackgroundSelector
+                              v-model="backgroundId"
+                              @custom-background="selectCustomBackground"
+                            />
                           </div>
                         </div>
                       </div>
@@ -345,18 +372,16 @@
 </template>
 
 <script>
+import { defineAsyncComponent } from "vue";
 import { mapMutations } from "vuex";
 import donationQrSrc from "@/assets/img/qr/qr.jpg";
 import GenderList from "@/components/character/GenderList.vue";
 import HairColorList from "@/components/character/HairColorList.vue";
 import HeadList from "@/components/character/HeadList.vue";
+import BackgroundSelector from "@/components/character/BackgroundSelector.vue";
 import BodyPallete from "@/components/character/BodyPallete.vue";
+import forestBackground from "@/assets/img/bg/BG Example.png";
 import JobList from "@/components/character/JobList.vue";
-import ItemListHeadTop from "@/components/character/ItemListHeadTop.vue";
-import ItemListHeadMid from "@/components/character/ItemListHeadMid.vue";
-import ItemListGarmet from "@/components/character/ItemListGarmet.vue";
-import ItemListHeadBottom from "@/components/character/ItemListHeadBottom.vue";
-import EffectHeadgearSelector from "@/components/character/EffectHeadgearSelector.vue";
 import Character from "@/components/character/Character.vue";
 import TurnCharacter from "@/components/character/TurnCharacter.vue";
 import ActionList from "@/components/character/ActionList.vue";
@@ -366,6 +391,22 @@ import RegularMountCheckbox from "@/components/character/RegularMountCheckbox.vu
 import CashMountCheckbox from "@/components/character/CashMountCheckbox.vue";
 import MadogearMountCheckbox from "@/components/character/MadogearMountCheckbox.vue";
 import { Tooltip } from "bootstrap";
+
+const ItemListHeadTop = defineAsyncComponent(() =>
+  import("@/components/character/ItemListHeadTop.vue")
+);
+const ItemListHeadMid = defineAsyncComponent(() =>
+  import("@/components/character/ItemListHeadMid.vue")
+);
+const ItemListGarmet = defineAsyncComponent(() =>
+  import("@/components/character/ItemListGarmet.vue")
+);
+const ItemListHeadBottom = defineAsyncComponent(() =>
+  import("@/components/character/ItemListHeadBottom.vue")
+);
+const EffectHeadgearSelector = defineAsyncComponent(() =>
+  import("@/components/character/EffectHeadgearSelector.vue")
+);
 
 export default {
   data() {
@@ -379,14 +420,19 @@ export default {
       item_garmet_src:
         "https://static.divine-pride.net/images/items/item/20571.png",
       searchItemQuery: "",
+      activeItemTab: "top",
       showDonationQr: false,
       donationQrSrc,
+      backgroundId: 0,
+      customBackgroundUrl: "",
+      forestBackground,
     };
   },
   components: {
     GenderList,
     HairColorList,
     HeadList,
+    BackgroundSelector,
     BodyPallete,
     JobList,
     ItemListHeadTop,
@@ -403,7 +449,36 @@ export default {
     CashMountCheckbox,
     MadogearMountCheckbox,
   },
+  computed: {
+    characterBoxStyle() {
+      if (this.backgroundId === 0) {
+        return {
+          backgroundImage: "none",
+        };
+      }
+      const backgroundUrl =
+        this.backgroundId === 2
+          ? this.customBackgroundUrl
+          : this.forestBackground;
+      return {
+        backgroundImage: `url("${backgroundUrl}")`,
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
+      };
+    },
+  },
   created() {
+    const savedBackgroundId = parseInt(
+      localStorage.getItem("visualSimulatorBackground"),
+      10
+    );
+    this.backgroundId =
+      savedBackgroundId === 1 || savedBackgroundId === 2
+        ? savedBackgroundId
+        : 0;
+    this.customBackgroundUrl =
+      localStorage.getItem("visualSimulatorCustomBackground") || "";
     this.loadLocalStorage();
   },
   mounted() {
@@ -512,6 +587,18 @@ export default {
   },
   methods: {
     ...mapMutations(["SAVE_CHARACTER", "RESET_CHARACTER"]),
+    selectCustomBackground(dataUrl) {
+      this.customBackgroundUrl = dataUrl;
+      this.backgroundId = 2;
+      try {
+        localStorage.setItem(
+          "visualSimulatorCustomBackground",
+          dataUrl
+        );
+      } catch (error) {
+        localStorage.removeItem("visualSimulatorCustomBackground");
+      }
+    },
     activeTooltip: function () {
       let tooltipTriggerList = [].slice.call(
         document.querySelectorAll('[data-bs-toggle="tooltip"]')
@@ -545,6 +632,12 @@ export default {
     },
   },
   watch: {
+    backgroundId(newValue) {
+      localStorage.setItem(
+        "visualSimulatorBackground",
+        String(newValue)
+      );
+    },
     "$store.state.headgear_top_item.id": {
       deep: true,
       handler(newValue, oldValue) {
@@ -615,6 +708,7 @@ export default {
   width: 100%;
   height: 300px;
   overflow: visible;
+  background-color: transparent;
 }
 
 .container-character {

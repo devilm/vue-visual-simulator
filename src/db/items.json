@@ -10707,9 +10707,19 @@
         "viewID": 2952
     },
     {
-        "id": 421062 ,
+        "id": 421062,
         "bot": true,
         "name": "Costume Cold Rose Dice",
         "viewID": 2953
+    },
+    {
+        "id": 20544,
+        "garment": true,
+        "name": "Costume Gold Shower",
+        "viewID": 0,
+        "texture": "texture\\effect\\efst_gold_shower\\coin2.str",
+        "hatEffectPos": -5,
+        "hatEffectPosX": 0,
+        "effectBehind": true
     }
 ]
