@@ -5,6 +5,7 @@ import { orderPathCandidates, toFetchCandidates } from "./dataUrl";
 
 const BODY_LAYER = 0;
 const HEAD_LAYER = 1;
+const OLD_MADOGEAR_JOB_IDS = new Set([4086, 4087, 4279]);
 // Action direction (action % 8): 0 S, 1 SW, 2 W, 3 NW, 4 N, 5 NE, 6 E, 7 SE.
 const GARMENT_OVER_BODY_DIRECTIONS = new Set([3, 4, 5]);
 
@@ -226,6 +227,13 @@ export async function loadCharacterParts(resolvedAssets, character) {
   const headTurn = actionType === 0 || actionType === 2 ? Number(character?.headdir ?? 0) : 0;
   // Idle/sit are static poses; every other action plays through all body motions.
   const isStaticPose = actionType === 0 || actionType === 2;
+  // The old suit artwork sits one pixel right of center in the straight idle views.
+  const madogearHeadOffsetX =
+    actionType === 0 &&
+    (direction === 0 || direction === 4) &&
+    OLD_MADOGEAR_JOB_IDS.has(resolvedAssets.jobId)
+      ? -1
+      : 0;
 
   const bodyAction = bodySheet.act.actions[actionIndex] || bodySheet.act.actions[0];
   if (!bodyAction || bodyAction.motions.length === 0) {
@@ -301,7 +309,7 @@ export async function loadCharacterParts(resolvedAssets, character) {
             ? { x: bodyAnchor.x - headAnchor.x, y: bodyAnchor.y - headAnchor.y }
             : { x: 0, y: 0 };
         layerParts[HEAD_LAYER] = motionToParts(headSheet, headMotion, {
-          x: offset.x + headImf.x,
+          x: offset.x + headImf.x + madogearHeadOffsetX,
           y: offset.y + headImf.y,
         });
         headOk = true;
@@ -322,7 +330,7 @@ export async function loadCharacterParts(resolvedAssets, character) {
               sheet,
               gearMotion,
               {
-                x: gearOffset.x + headImf.x,
+                x: gearOffset.x + headImf.x + madogearHeadOffsetX,
                 y: gearOffset.y + headImf.y,
               },
               { skipHidden: true }

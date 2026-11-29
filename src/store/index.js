@@ -33,6 +33,8 @@ export default createStore({
     },
     cash_mount_checked: 0,
     regular_mount_checked: 0,
+    madogear_mount_checked: 0,
+    madogear_mount_base_job: 0,
   },
   getters: {},
   mutations: {
@@ -147,6 +149,16 @@ export default createStore({
       } else {
         state.cash_mount_checked = 0;
       }
+    },
+    SAVE_MADOGEAR_MOUNT(state, checked) {
+      if (checked) {
+        state.madogear_mount_checked = 1;
+      } else {
+        state.madogear_mount_checked = 0;
+      }
+    },
+    SAVE_MADOGEAR_BASE_JOB(state, jobId) {
+      state.madogear_mount_base_job = jobId;
     },
     SAVE_REGULAR_MOUNT(state, checked) {
       if (checked) {

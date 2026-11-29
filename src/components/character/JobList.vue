@@ -582,6 +582,11 @@ export default {
         4252: 4280,
         4258: 4281,
       },
+      madogear_mount_list: {
+        4058: 4400,
+        4064: 4400,
+        4253: 4401,
+      },
       cash_mount_list: {
         0: 4124,
         1: 4116,
@@ -714,10 +719,16 @@ export default {
     };
   },
   methods: {
-    ...mapMutations(["SAVE_JOB"]),
+    ...mapMutations(["SAVE_JOB", "SAVE_MADOGEAR_BASE_JOB"]),
     clickJob: function (event) {
       let job_id = parseInt(event.target.id);
-      if (this.$store.state.cash_mount_checked) {
+      if (
+        this.$store.state.madogear_mount_checked &&
+        job_id in this.madogear_mount_list
+      ) {
+        this.SAVE_MADOGEAR_BASE_JOB(job_id);
+        job_id = this.madogear_mount_list[job_id];
+      } else if (this.$store.state.cash_mount_checked) {
         if (job_id in this.cash_mount_list) {
           job_id = this.cash_mount_list[job_id];
         }
@@ -756,6 +767,9 @@ export default {
             this.SAVE_JOB(this.regular_mount_list[current_job]);
           }
         } else {
+          if (current_job === 4279 && this.$store.state.madogear_mount_checked) {
+            return;
+          }
           Object.keys(this.regular_mount_list).forEach((key) => {
             if (this.regular_mount_list[key] == current_job) {
               this.SAVE_JOB(parseInt(key));
@@ -763,6 +777,50 @@ export default {
           });
         }
       },
+    },
+    "$store.state.madogear_mount_checked": {
+      deep: true,
+      handler(newValue) {
+        const current_job = Number(this.$store.state.character.job[0]);
+        const state = this.$store.state;
+        if (newValue) {
+          let baseJob = 0;
+          if (current_job in this.madogear_mount_list) {
+            baseJob = current_job;
+          } else if (current_job === 4086 || current_job === 4087) {
+            baseJob = 4064;
+          } else if (current_job === 4400) {
+            baseJob = Number(state.madogear_mount_base_job) || 4064;
+          } else if (current_job === 4401) {
+            baseJob = Number(state.madogear_mount_base_job) || 4253;
+          } else if (current_job === 4279) {
+            baseJob =
+              Number(state.madogear_mount_base_job) ||
+              (state.regular_mount_checked ? 4253 : 4064);
+          }
+
+          this.SAVE_MADOGEAR_BASE_JOB(baseJob);
+          if (baseJob && current_job !== 4400 && current_job !== 4401) {
+            this.SAVE_JOB(this.madogear_mount_list[baseJob]);
+          }
+          return;
+        }
+
+        if (current_job === 4279 || current_job === 4400 || current_job === 4401) {
+          const baseJob =
+            Number(state.madogear_mount_base_job) ||
+            (current_job === 4401 || state.regular_mount_checked ? 4253 : 4064);
+          let restoredJob = baseJob;
+          if (state.cash_mount_checked && baseJob in this.cash_mount_list) {
+            restoredJob = this.cash_mount_list[baseJob];
+          } else if (state.regular_mount_checked && baseJob in this.regular_mount_list) {
+            restoredJob = this.regular_mount_list[baseJob];
+          }
+          this.SAVE_JOB(restoredJob);
+        }
+        this.SAVE_MADOGEAR_BASE_JOB(0);
+      },
+      immediate: true,
     },
   },
 };

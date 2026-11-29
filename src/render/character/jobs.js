@@ -72,6 +72,7 @@ const RUNE_DRAGON = human("룬나이트쁘띠");
 const GRYPHON_GUARD = human("그리폰가드");
 const WARG_RANGER = human("레인져늑대");
 const MADOGEAR = human("마도기어");
+const MECHANIC_MADOGEAR_ARMOR = human("마도아머", undefined, ["마도기어"]);
 
 const SUPER_NOVICE = human("슈퍼노비스");
 const GUNSLINGER = human("건너");
@@ -326,6 +327,10 @@ const JOBS = {
   4314: human("hyper_novice_riding"),
   4315: doram("spirit_handler_riding"),
   4316: human("sky_emperor2"),
+
+  // Reinforced Madogear suits.
+  4400: MECHANIC_MADOGEAR_ARMOR,
+  4401: human("meister_madogear2"),
 };
 
 // Outfit (costume_1) sprites only exist for 3rd class jobs (plus a few costumes). A 4th class wearing the
@@ -363,10 +368,10 @@ const OUTFIT_BASE_NAME = {
   trouvere_riding: "타조원더러",
 
   // Regular mounts.
+  meister_madogear1: "마도기어",
   dragon_knight_chicken: "룬나이트쁘띠",
   imperial_guard_chicken: "그리폰가드",
   wolf_windhawk: "레인져늑대",
-  meister_madogear1: "마도기어",
 };
 
 // Palette files are not always named after the sprite: sprite name -> alternative palette names (tried in order
@@ -378,6 +383,7 @@ const PALETTE_ALIASES = {
   "룬나이트쁘띠": ["룬드래곤"],
   "가드": ["로얄가드"],
   "마도기어": ["미케닉_마도기어"],
+  "마도아머": ["미케닉_마도아머"],
   "산타": ["santa"],
   "여름": ["summer"],
   "여름2": ["summer2"],

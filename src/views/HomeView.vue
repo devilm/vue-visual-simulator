@@ -283,6 +283,7 @@
                     <h6>{{ $t("mount") }}</h6>
                     <RegularMountCheckbox />
                     <CashMountCheckbox />
+                    <MadogearMountCheckbox />
                   </div>
                   <div class="col-md-6">
                     <h6>{{ $t("reset") }}</h6>
@@ -363,6 +364,7 @@ import ClearCharacterButton from "@/components/character/ClearCharacterButton.vu
 import OutfitCheckbox from "@/components/character/OutfitCheckbox.vue";
 import RegularMountCheckbox from "@/components/character/RegularMountCheckbox.vue";
 import CashMountCheckbox from "@/components/character/CashMountCheckbox.vue";
+import MadogearMountCheckbox from "@/components/character/MadogearMountCheckbox.vue";
 import { Tooltip } from "bootstrap";
 
 export default {
@@ -399,6 +401,7 @@ export default {
     OutfitCheckbox,
     RegularMountCheckbox,
     CashMountCheckbox,
+    MadogearMountCheckbox,
   },
   created() {
     this.loadLocalStorage();
