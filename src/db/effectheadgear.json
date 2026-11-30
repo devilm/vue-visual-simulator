@@ -53,5 +53,14 @@
         "hatEffectPos": 0,
         "hatEffectPosX": 0,
         "effectBehind": true
+    },
+    {
+        "id": 25226,
+        "name": "Water Field Effect",
+        "bot": true,
+        "texture": "texture\\effect\\efst_waterfield2\\waterfield3.str",
+        "hatEffectPos": -10,
+        "hatEffectPosX": 0,
+        "effectBehind": true
     }
 ]
