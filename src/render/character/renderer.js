@@ -102,7 +102,15 @@ function drawFallback(container) {
 
 // Builds the display objects of one STR effect. `update(elapsedMs)` advances every layer to the matching key.
 function createStrEffectRunner(effect, container) {
-  const { str, textures, offsetX, offsetY, textureAlpha, keyBlack } = effect;
+  const {
+    str,
+    textures,
+    offsetX,
+    offsetY,
+    textureAlpha,
+    keyBlack,
+    opaqueKeyBlackTextures = [],
+  } = effect;
   const keyCount = Math.max(str.maxKey, 1);
 
   const layers = [];
@@ -142,9 +150,14 @@ function createStrEffectRunner(effect, container) {
       // Additive layers and textures without alpha (BMP) rely on black being invisible, so they are drawn
       // from a brightness-as-alpha copy; everything else keeps its own alpha channel (minus black texels
       // when the item is flagged keyBlack).
-      const asLight = state.additive || !image.hasAlpha;
+      const opaqueKeyBlackTexture = opaqueKeyBlackTextures.includes(
+        layer.textures[state.textureIndex].toLowerCase()
+      );
+      const asLight = !opaqueKeyBlackTexture && (state.additive || !image.hasAlpha);
       let frameImage = image;
-      if (asLight) {
+      if (opaqueKeyBlackTexture) {
+        frameImage = getBlackKeyedFrameImage(image);
+      } else if (asLight) {
         frameImage = getAdditiveFrameImage(image, state.sourceAlphaBlend);
       } else if (keyBlack) {
         frameImage = getBlackKeyedFrameImage(image);
@@ -156,7 +169,7 @@ function createStrEffectRunner(effect, container) {
         ((state.maxY - state.minY) / image.height) * (state.flipY ? -1 : 1)
       );
       sprite.tint = (Math.round(state.color[0]) << 16) | (Math.round(state.color[1]) << 8) | Math.round(state.color[2]);
-      sprite.alpha = (state.color[3] / 255) * textureAlpha;
+      sprite.alpha = (opaqueKeyBlackTexture ? 1 : state.color[3] / 255) * textureAlpha;
       sprite.blendMode = asLight ? "add" : "normal";
     }
   };

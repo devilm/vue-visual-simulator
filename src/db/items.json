@@ -30,9 +30,10 @@
         "name": "Costume Shining Angel Wing",
         "viewID": 0,
         "texture": "texture\\effect\\efst_c_shining_angel_wing\\c_shining_angel_wing.str",
-        "hatEffectPos": -8,
+        "hatEffectPos": -5,
         "hatEffectPosX": 0,
-        "effectBehind": true
+        "effectBehind": true,
+        "opaqueKeyBlackTextures": ["enwing.bmp"]
     },
     {
         "id": 20537,

@@ -106,6 +106,12 @@ export async function loadTextureEffects(items) {
     }
     existing.garment = Boolean(existing.garment || item.garment);
     existing.keyBlack = Boolean(existing.keyBlack || item.keyBlack);
+    existing.opaqueKeyBlackTextures = [
+      ...new Set([
+        ...(existing.opaqueKeyBlackTextures || []),
+        ...(item.opaqueKeyBlackTextures || []),
+      ]),
+    ];
   }
 
   const effects = await Promise.all(
@@ -123,6 +129,9 @@ export async function loadTextureEffects(items) {
         // keyBlack: pure black texels of alpha-blended layers are drawn transparent, as the client does
         // for this item (see toBlackKeyedTexture).
         keyBlack: Boolean(item.keyBlack),
+        opaqueKeyBlackTextures: (item.opaqueKeyBlackTextures || []).map((name) =>
+          String(name).toLowerCase()
+        ),
         textureAlpha:
           item.textureAlpha !== undefined &&
           item.textureAlpha !== null &&
