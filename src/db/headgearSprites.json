@@ -6539,6 +6539,12 @@
         null,
         null
     ],
+    "2079": [
+        "남_c_phigasia_scarf_exe",
+        "여_c_phigasia_scarf_exe",
+        null,
+        null
+    ],
     "2082": [
         "남_c_floating_parasol",
         "여_c_floating_parasol",
@@ -7664,6 +7670,12 @@
     "2528": [
         "남_c_blink_eyes_d_freyja",
         "여_c_blink_eyes_d_freyja",
+        null,
+        null
+    ],
+    "2530": [
+        "남_queen_of_calamity",
+        "여_queen_of_calamity",
         null,
         null
     ],

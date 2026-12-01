@@ -28,8 +28,7 @@
         "id": 20524,
         "garment": true,
         "name": "Costume Shining Angel Wing",
-        "viewID": 37,
-        "effect": "천사날개깃털",
+        "viewID": 0,
         "texture": "texture\\effect\\efst_c_shining_angel_wing\\c_shining_angel_wing.str",
         "hatEffectPos": -8,
         "hatEffectPosX": 0,
@@ -10721,5 +10720,21 @@
         "hatEffectPos": -5,
         "hatEffectPosX": 0,
         "effectBehind": true
+    },
+    {
+        "id": 420336,
+        "bot": true,
+        "name": "Costume Queen of Calamity",
+        "viewID": 2530
+    },
+    {
+        "id": 15854,
+        "bot": true,
+        "name": "Costume Phigasia Scarf",
+        "viewID": 2079,
+        "texture": "texture\\effect\\efst_c_phigasia_scarf_exe\\singa.str",
+        "hatEffectPos": -8,
+        "hatEffectPosX": 0,
+        "effectBehind": false
     }
 ]
