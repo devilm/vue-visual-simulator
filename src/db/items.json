@@ -10737,5 +10737,11 @@
         "hatEffectPos": -8,
         "hatEffectPosX": 0,
         "effectBehind": false
+    },
+    {
+        "id": 5451,
+        "top": true,
+        "name": "Costume Dragonhelm Gold",
+        "viewID": 452
     }
 ]
