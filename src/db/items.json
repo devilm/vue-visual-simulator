@@ -10743,5 +10743,35 @@
         "top": true,
         "name": "Costume Dragonhelm Gold",
         "viewID": 452
+    },
+    {
+        "id": 31553,
+        "mid": true,
+        "name": "Costume Wing of Victory",
+        "viewID": 365
+    },
+    {
+        "id": 480152,
+        "garment": true,
+        "name": "Costume Spoon Fork Set",
+        "viewID": 121
+    },
+    {
+        "id": 480665,
+        "garment": true,
+        "name": "Costume Tan Spear",
+        "viewID": 292
+    },
+    {
+        "id": 31031,
+        "top": true,
+        "name": "Costume Hanging Pope",
+        "viewID": 1483
+    },
+    {
+        "id": 410238,
+        "mid": true,
+        "name": "Costume Adventurer Pope",
+        "viewID": 2384
     }
 ]

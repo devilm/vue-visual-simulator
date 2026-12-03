@@ -4487,6 +4487,12 @@
         null,
         null
     ],
+    "1380": [
+        "남_c_angel_fluttering",
+        "여_c_angel_fluttering",
+        null,
+        null
+    ],
     "1381": [
         "남_c클래시컬페더햇",
         "여_c클래시컬페더햇",
@@ -4832,6 +4838,12 @@
     "1481": [
         "남_c검은고양이후드",
         "여_c검은고양이후드",
+        null,
+        null
+    ],
+    "1483": [
+        "남_타레교황사복모",
+        "여_타레교황사복모",
         null,
         null
     ],
@@ -5402,6 +5414,12 @@
     "1682": [
         "남_cat_ears_punkish",
         "여_cat_ears_punkish",
+        null,
+        null
+    ],
+    "1683": [
+        "남_c_volume_low_twin",
+        "여_c_volume_low_twin",
         null,
         null
     ],
@@ -7343,6 +7361,12 @@
         null,
         null
     ],
+    "2384": [
+        "남_c_adventurer_pope_mini",
+        "여_c_adventurer_pope_mini",
+        "남_c_adventurer_pope_mini",
+        "여_c_adventurer_pope_mini"
+    ],
     "2388": [
         "남_c_gods_rabbit_pet",
         "여_c_gods_rabbit_pet",
@@ -7822,6 +7846,12 @@
         "여_c_eyes_phen",
         "남_c_eyes_phen",
         "여_c_eyes_phen"
+    ],
+    "2569": [
+        "남_c_candle_set",
+        "여_c_candle_set",
+        null,
+        null
     ],
     "2570": [
         "남_c_baby_seal",
