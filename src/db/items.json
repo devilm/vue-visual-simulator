@@ -10678,9 +10678,9 @@
     },
     {
         "id": 31383,
-        "bot": true,
+        "top": true,
         "name": "Costume Volume Low Twin",
-        "viewID": 1683
+        "viewID": 1914
     },
     {
         "id": 420354,
@@ -10773,5 +10773,16 @@
         "mid": true,
         "name": "Costume Adventurer Pope",
         "viewID": 2384
+    },
+    {
+        "id": 20763,
+        "garment": true,
+        "name": "Costume Amistr Bag",
+        "viewID": 4
+    },
+    {
+        "id": 0,
+        "name": "Costume White Wool Hat",
+        "viewID": 0
     }
 ]

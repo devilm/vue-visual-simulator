@@ -6161,6 +6161,12 @@
         null,
         null
     ],
+    "1914": [
+        "남_volume_low_twin",
+        "여_volume_low_twin",
+        null,
+        null
+    ],
     "1918": [
         "남_beachball",
         "여_beachball",
@@ -7850,8 +7856,8 @@
     "2569": [
         "남_c_candle_set",
         "여_c_candle_set",
-        null,
-        null
+        "남_c_candle_set",
+        "여_c_candle_set"
     ],
     "2570": [
         "남_c_baby_seal",
